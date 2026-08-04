@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Body, HTTPException
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -6,18 +7,33 @@ app = FastAPI()
 def root():
     return {"message": "Welcome to the FastAPI E-commerce application!"}
 
+
 @app.get("/items/{item_id}")
-def get_product(id: int):
+def get_product(item_id: int):
     products = ["Brush", "Shampoo", "Soap", "Toothpaste"]
 
-    if 0 <= id < len(products):
-        return {"item_id": id, "product": products[id]}
+    if 0 <= item_id < len(products):
+        return {"item_id": item_id, "product": products[item_id]}
     else:
         raise HTTPException(status_code=404, detail="Item not found")
+
 
 @app.post("/items/")
 def create_product(item: dict = Body(...)):
     return {
         "message": "Product created successfully",
         "item": item
+    }
+
+
+class Post(BaseModel):
+    title: str
+    content: str
+
+
+@app.post("/create-posts")
+def create_post(post: Post):
+    return {
+        "title": post.title,
+        "content": post.content
     }
