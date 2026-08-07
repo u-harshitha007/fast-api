@@ -41,3 +41,9 @@ def create_post(post: Post):
     @app.get("/posts")
     def get_posts():
         return {"data" : create_posts}
+
+
+@app.get("/posts/{post_id}")
+def get_post(id):
+print(id)
+return{"post deatil: f"here is post id: {id}"}
