@@ -3,21 +3,31 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+
+# Root endpoint
 @app.get("/")
 def root():
     return {"message": "Welcome to the FastAPI E-commerce application!"}
 
 
+# Get item by ID
 @app.get("/items/{item_id}")
 def get_product(item_id: int):
     products = ["Brush", "Shampoo", "Soap", "Toothpaste"]
 
     if 0 <= item_id < len(products):
-        return {"item_id": item_id, "product": products[item_id]}
+        return {
+            "item_id": item_id,
+            "product": products[item_id]
+        }
     else:
-        raise HTTPException(status_code=404, detail="Item not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Item not found"
+        )
 
 
+# Create product
 @app.post("/items/")
 def create_product(item: dict = Body(...)):
     return {
@@ -26,24 +36,24 @@ def create_product(item: dict = Body(...)):
     }
 
 
+# Pydantic Model
 class Post(BaseModel):
     title: str
     content: str
 
 
+# Create post
 @app.post("/create-posts")
 def create_post(post: Post):
     return {
-        "title": post.title,
-        "content": post.content
+        "message": "Post created successfully",
+        "data": post
     }
 
-    @app.get("/posts")
-    def get_posts():
-        return {"data" : create_posts}
 
-
-@app.get("/posts/{post_id}")
-def get_post(id):
-print(id)
-return{"post deatil: f"here is post id: {id}"}
+# Get post by ID
+@app.get("/posts/{id}")
+def get_post(id: int):
+    return {
+        "post_detail": f"Here is post id: {id}"
+    }
