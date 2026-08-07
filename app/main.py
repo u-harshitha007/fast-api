@@ -37,3 +37,7 @@ def create_post(post: Post):
         "title": post.title,
         "content": post.content
     }
+
+    @app.get("/posts")
+    def get_posts():
+        return {"data" : create_posts}
