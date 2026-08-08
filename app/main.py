@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Body, HTTPException
 from pydantic import BaseModel
-
+from random import randrange
 app = FastAPI()
 
 
@@ -45,6 +45,9 @@ class Post(BaseModel):
 # Create post
 @app.post("/create-posts")
 def create_post(post: Post):
+post_dict = post.dict()
+post_dict["id"] = randrange(0,10000)
+my_posts.append()
     return {
         "message": "Post created successfully",
         "data": post
