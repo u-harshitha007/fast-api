@@ -1,4 +1,4 @@
- A simple backend project I'm building while learning **FastAPI** and backend development from scrath
+ A simple backend project I'm building while learning **FastAPI** and backend development from scratch
 
 This project is mainly for understanding how APIs work, how requests and responses are handled, and how data can be validated using Pydantic.
 
