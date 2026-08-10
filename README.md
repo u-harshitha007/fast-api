@@ -1,23 +1,26 @@
- A simple backend project I'm building while learning **FastAPI** and backend development from scratch
+
+A simple backend project I'm building while learning **FastAPI** and backend development from scratch.
 
 This project is mainly for understanding how APIs work, how requests and responses are handled, and how data can be validated using Pydantic.
 
-## What I've built so far
+## What I've learned so far
 
 - Basic FastAPI setup
-- GET endpoints
-- POST endpoints
+- API routes
+- GET requests
+- POST requests
 - Path parameters
 - Request bodies
 - Pydantic models
+- Data validation
 - HTTP exceptions
-- Basic post creation
-- Temporary in-memory storage
-- Auto-generated post IDs
-- API testing with Postman
-- Swagger API documentation
+- Creating posts
+- Temporary in-memory data storage
+- Auto-generated IDs
+- Testing APIs with Postman
+- Automatic API documentation with Swagger UI
 
-## Tech Used
+## Tech Stack
 
 - Python
 - FastAPI
@@ -25,9 +28,33 @@ This project is mainly for understanding how APIs work, how requests and respons
 - Uvicorn
 - Postman
 
-## Current API Routes
+## API Routes
 
-### Root
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Welcome message |
+| GET | `/items/{item_id}` | Get a product by ID |
+| POST | `/items/` | Create a product |
+| POST | `/create-posts` | Create a post |
+| GET | `/posts/{post_id}` | Get a post by ID |
 
-```http
-GET /
+## Example: Create a Post
+
+**POST**
+
+```text
+/create-posts
+
+{
+    "title": "My first post",
+    "content": "FastAPI"
+}
+
+{
+    "message": "Post created successfully",
+    "data": {
+        "title": "My first post",
+        "content": "Learning FastAPI",
+        "id": 1234
+    }
+}
